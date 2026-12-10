@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Empleo y Formación | Zona Sur Madrid y Nacional</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-info">
+      <h1>Panel de Empleo y Formación</h1>
+      <p>Accesos directos a listados de ofertas y buscadores de cursos activos</p>
+    </div>
+
+    <div class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Filtrar por municipio, organismo, modalidad o palabra clave..."
+        aria-label="Filtrar recursos"
+      />
+      <select id="filterBadge" aria-label="Filtrar por tipo">
+        <option value="ALL">Todas las modalidades / zonas</option>
+        <option value="Presencial / Teleformación">Presencial / Teleformación</option>
+        <option value="Online / Estatal">Online / Estatal</option>
+        <option value="Móstoles">Móstoles</option>
+        <option value="Alcorcón">Alcorcón</option>
+        <option value="Getafe">Getafe</option>
+        <option value="Leganés">Leganés</option>
+      </select>
+      <button id="toggleFavoritesBtn" class="btn-fav" type="button">
+        ★ Solo Favoritos (<span id="favCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-grid" id="dashboardGrid">
+    <!-- Las 4 secciones principales se renderizan dinámicamente desde js/app.js -->
+  </main>
+
+  <footer class="footer">
+    <span>Actualizado: Diciembre 2026 · Arquitectura modular Vanilla JS (sin dependencias)</span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
