@@ -275,6 +275,14 @@ export const SECCIONES_PRINCIPALES = {
             descripcion: "Buscador oficial de Certificados Profesionales y especialidades gratuitas filtrable por municipio y modalidad."
           },
           {
+            id: "cur-cam-formacion",
+            titulo: "Portal de Formación para el Empleo — Comunidad de Madrid",
+            url: "https://www.comunidad.madrid/empleo/formacion-empleo",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Comunidad de Madrid",
+            descripcion: "Información oficial sobre cursos gratuitos, certificados profesionales y relación de centros acreditados en la región."
+          },
+          {
             id: "cur-cmice",
             titulo: "Red de Centros Madrileños de Innovación y Capacitación (CMICE)",
             url: "https://www.comunidad.madrid/empleo/red-centros-madrilenos-innovacion-capacitacion-empleo",
@@ -378,12 +386,28 @@ export const SECCIONES_PRINCIPALES = {
             descripcion: "Cursos gratuitos para desempleados y ocupados en programación, IA, ofimática y atención sociosanitaria."
           },
           {
+            id: "cur-aspasia-alcorcon",
+            titulo: "Grupo Aspasia — Centro de Alcorcón",
+            url: "https://grupoaspasia.com/centro/alcorcon/",
+            tag: "Zona Sur",
+            entidad: "Grupo Aspasia (Alcorcón)",
+            descripcion: "Catálogo local de cursos 100% subvencionados en múltiples áreas en la sede de Avda. Pablo Iglesias."
+          },
+          {
             id: "cur-alef-getafe",
             titulo: "Campus Virtual de Formación — ALEF Getafe",
             url: "https://alefgetafe.accionesformativas.es/categorias/",
             tag: "Zona Sur",
             entidad: "Ayuntamiento de Getafe",
             descripcion: "Catálogo municipal de cursos online gratuitos por categorías para empadronados en Getafe."
+          },
+          {
+            id: "cur-fsi-getafe",
+            titulo: "FSI Formación — Cursos y Certificados Profesionales en Getafe",
+            url: "https://fsiformacion.com/",
+            tag: "Zona Sur",
+            entidad: "FSI Formación (Getafe)",
+            descripcion: "Centro acreditado por la Comunidad de Madrid para cursos presenciales, a distancia y certificados profesionales."
           },
           {
             id: "cur-zarzaquemada",
@@ -532,6 +556,30 @@ export const SECCIONES_PRINCIPALES = {
             tag: "Nacional",
             entidad: "Grupo Euroformac",
             descripcion: "Catálogo nacional de formación subvencionada online y presencial para trabajadores y desempleados."
+          },
+          {
+            id: "cur-miscursosyformacion",
+            titulo: "MisCursosYFormación — Cursos Gratuitos Subvencionados",
+            url: "https://miscursosyformacion.com/cursos-gratis/",
+            tag: "Nacional",
+            entidad: "Core Networks / Formación Subvencionada",
+            descripcion: "Catálogo estatal de cursos gratuitos y certificados profesionales subvencionados (online y presencial)."
+          },
+          {
+            id: "cur-formacionypersonas",
+            titulo: "Formación y Personas — Certificados y Cursos Subvencionados",
+            url: "https://formacionypersonas.com/certificados/",
+            tag: "Nacional",
+            entidad: "Formación y Personas",
+            descripcion: "Formación subvencionada estatal y autonómica con catálogo de certificados de profesionalidad completos o modulares."
+          },
+          {
+            id: "cur-formalba",
+            titulo: "Formalba — Cursos Subvencionados y Certificados Profesionales",
+            url: "https://formalba.es/",
+            tag: "Nacional",
+            entidad: "Formalba",
+            descripcion: "Catálogo de cursos gratuitos en administración, comercio, energía, artes gráficas, logística y certificados profesionales."
           }
         ]
       }
