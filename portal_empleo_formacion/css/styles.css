@@ -7,10 +7,10 @@
   --border-subtle: rgba(148, 163, 184, 0.16);
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --accent-madrid: #38bdf8;
-  --accent-nacional: #a78bfa;
-  --accent-academias: #34d399;
+  --accent-locales: #38bdf8;
+  --accent-nacionales: #a78bfa;
   --accent-empleo: #fbbf24;
+  --accent-cursos: #34d399;
   --radius-lg: 14px;
   --radius-md: 10px;
 }
@@ -84,7 +84,7 @@ body {
 
 .controls input:focus,
 .controls select:focus {
-  border-color: var(--accent-madrid);
+  border-color: var(--accent-locales);
 }
 
 .btn-fav {
@@ -98,18 +98,57 @@ body {
   color: var(--accent-empleo);
 }
 
-/* Pantalla dividida en 4 cuadrantes (2x2 en escritorio) */
-.dashboard-grid {
-  flex: 1;
+/* Selector de las 2 secciones principales */
+.main-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.25rem 2rem 0;
+}
+
+.main-tab-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.main-tab-btn:hover {
+  background: var(--bg-card-hover);
+}
+
+.main-tab-btn[data-section="empleo"].active {
+  border-color: var(--accent-empleo);
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--accent-empleo);
+}
+
+.main-tab-btn[data-section="cursos"].active {
+  border-color: var(--accent-cursos);
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--accent-cursos);
+}
+
+/* Contenedor principal: primero Zonas Locales y debajo Zonas Nacionales */
+.dashboard-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 1.25rem;
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 2rem 1.5rem;
 }
 
 @media (max-width: 1024px) {
+  .main-tabs {
+    padding: 1rem 1rem 0;
+  }
+
   .dashboard-grid {
-    grid-template-columns: 1fr;
     padding: 1rem;
   }
 }
@@ -120,7 +159,6 @@ body {
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  max-height: 72vh;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
@@ -141,10 +179,15 @@ body {
   gap: 0.5rem;
 }
 
-.quadrant[data-category="madrid"] .quadrant-header { border-top: 3px solid var(--accent-madrid); }
-.quadrant[data-category="nacional"] .quadrant-header { border-top: 3px solid var(--accent-nacional); }
-.quadrant[data-category="academias"] .quadrant-header { border-top: 3px solid var(--accent-academias); }
-.quadrant[data-category="empleo"] .quadrant-header { border-top: 3px solid var(--accent-empleo); }
+.quadrant[data-category="empleo-locales"] .quadrant-header,
+.quadrant[data-category="cursos-locales"] .quadrant-header {
+  border-top: 3px solid var(--accent-locales);
+}
+
+.quadrant[data-category="empleo-nacionales"] .quadrant-header,
+.quadrant[data-category="cursos-nacionales"] .quadrant-header {
+  border-top: 3px solid var(--accent-nacionales);
+}
 
 .counter-pill {
   font-size: 0.78rem;
@@ -156,19 +199,9 @@ body {
 
 .quadrant-body {
   padding: 1rem 1.25rem;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 0.85rem;
-}
-
-/* Scrollbar limpio */
-.quadrant-body::-webkit-scrollbar {
-  width: 6px;
-}
-.quadrant-body::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 3px;
 }
 
 /* Tarjetas de cada recurso */
@@ -180,6 +213,7 @@ body {
   transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.45rem;
 }
 
@@ -250,7 +284,7 @@ body {
 .direct-link {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent-madrid);
+  color: var(--accent-locales);
   text-decoration: none;
 }
 
@@ -259,6 +293,7 @@ body {
 }
 
 .empty-state {
+  grid-column: 1 / -1;
   text-align: center;
   color: var(--text-secondary);
   font-size: 0.88rem;

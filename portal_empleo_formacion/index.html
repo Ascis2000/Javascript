@@ -11,7 +11,7 @@
   <header class="topbar">
     <div class="topbar-info">
       <h1>Panel de Empleo y Formación</h1>
-      <p>Accesos directos a listados de ofertas y buscadores de cursos activos</p>
+      <p>Accesos directos a bolsas de empleo y cursos de formación (Zonas Locales y Nacionales)</p>
     </div>
 
     <div class="controls">
@@ -36,8 +36,33 @@
     </div>
   </header>
 
+  <nav class="main-tabs" role="tablist" aria-label="Secciones principales">
+    <button
+      id="tab-empleo"
+      class="main-tab-btn active"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      aria-controls="dashboardGrid"
+      data-section="empleo"
+    >
+      Bolsas de Empleo
+    </button>
+    <button
+      id="tab-cursos"
+      class="main-tab-btn"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls="dashboardGrid"
+      data-section="cursos"
+    >
+      Cursos y Formaciones
+    </button>
+  </nav>
+
   <main class="dashboard-grid" id="dashboardGrid">
-    <!-- Las 4 secciones principales se renderizan dinámicamente desde js/app.js -->
+    <!-- Renderizado dinámico desde js/app.js: primero Zonas Locales y luego Zonas Nacionales -->
   </main>
 
   <footer class="footer">

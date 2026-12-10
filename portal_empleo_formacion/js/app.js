@@ -1,9 +1,10 @@
 
-import { SECCIONES } from "./data.js";
+import { SECCIONES_PRINCIPALES } from "./data.js";
 
 const STORAGE_KEY = "portal_empleo_formacion_favs_v1";
 
 const state = {
+  activeSection: "empleo",
   search: "",
   badge: "ALL",
   onlyFavorites: false,
@@ -15,7 +16,8 @@ const elements = {
   searchInput: document.getElementById("searchInput"),
   filterBadge: document.getElementById("filterBadge"),
   toggleFavoritesBtn: document.getElementById("toggleFavoritesBtn"),
-  favCount: document.getElementById("favCount")
+  favCount: document.getElementById("favCount"),
+  tabButtons: document.querySelectorAll(".main-tab-btn")
 };
 
 function saveFavorites() {
@@ -94,20 +96,32 @@ function createCardElement(item) {
   return card;
 }
 
+function syncTabs() {
+  elements.tabButtons.forEach((btn) => {
+    const isActive = btn.dataset.section === state.activeSection;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+}
+
 function render() {
+  syncTabs();
   elements.grid.innerHTML = "";
 
-  SECCIONES.forEach((seccion) => {
-    const filteredItems = seccion.items.filter(matchesFilters);
+  const seccionActual = SECCIONES_PRINCIPALES[state.activeSection];
+  if (!seccionActual) return;
+
+  seccionActual.zonas.forEach((zona) => {
+    const filteredItems = zona.items.filter(matchesFilters);
 
     const sectionEl = document.createElement("section");
     sectionEl.className = "quadrant";
-    sectionEl.dataset.category = seccion.id;
+    sectionEl.dataset.category = zona.id;
 
     const header = document.createElement("div");
     header.className = "quadrant-header";
     header.innerHTML = `
-      <h2>${seccion.titulo}</h2>
+      <h2>${zona.titulo}</h2>
       <span class="counter-pill">${filteredItems.length} enlaces</span>
     `;
 
@@ -128,7 +142,13 @@ function render() {
   });
 }
 
-// Eventos
+elements.tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.activeSection = btn.dataset.section;
+    render();
+  });
+});
+
 elements.searchInput.addEventListener("input", (e) => {
   state.search = e.target.value;
   render();
@@ -151,6 +171,5 @@ elements.grid.addEventListener("click", (e) => {
   toggleFavorite(btn.dataset.id);
 });
 
-// Inicialización
 saveFavorites();
 render();
