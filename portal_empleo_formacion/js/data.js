@@ -3,72 +3,255 @@ export const SECCIONES_PRINCIPALES = {
   empleo: {
     id: "empleo",
     titulo: "Bolsas de Empleo",
-    zonas: [
+    bloques: [
       {
-        id: "empleo-locales",
-        titulo: "Zonas Locales",
+        id: "empleo-local-centro",
+        ambito: "Zonas Locales",
+        zona: "Comunidad / Madrid Centro",
         items: [
           {
-            id: "emp-mostoles",
-            titulo: "Móstoles Emplea — Listado Directo de Ofertas de Empleo",
-            url: "https://mostolesemplea.es/",
-            tag: "Móstoles",
-            entidad: "Móstoles Desarrollo (Agencia de Colocación)",
-            descripcion:
-              "Panel público con el listado activo de ofertas de empleo locales, referencia del puesto, requisitos y envío de candidatura por referencia a agenciadecolocacion@mostolesdesarrollo.es."
+            id: "emp-cam-ove",
+            titulo: "Buscador de Ofertas de Empleo — Oficina Virtual CAM",
+            url: "https://oficinavirtualempleo.comunidad.madrid/AreaPublica/Ofertas/",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Comunidad de Madrid",
+            descripcion: "Ofertas activas gestionadas por las Oficinas de Empleo de toda la región, filtrables por ocupación y localidad."
           },
           {
-            id: "emp-alcorcon",
-            titulo: "Alcorcón Emplea — Listado de Ofertas Activas (IMEPE)",
-            url: "https://alcorconemplea.es/",
-            tag: "Alcorcón",
-            entidad: "IMEPE Alcorcón (Agencia de Colocación)",
-            descripcion:
-              "Listado en tiempo real de vacantes activas en Alcorcón y zona sur con código de referencia, tipo de contrato, jornada y fecha de actualización."
+            id: "emp-cam-bolsas",
+            titulo: "Bolsas de Empleo Temporal (Administración y Servicios)",
+            url: "https://www.comunidad.madrid/empleo/bolsas-empleo-temporal-administracion-servicios",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Comunidad de Madrid",
+            descripcion: "Listas de espera y bolsas temporales de personal funcionario y laboral en la Administración autonómica."
           },
           {
-            id: "emp-getafe-alef",
-            titulo: "ALEF Getafe — Portal de Ofertas de Empleo Activas",
-            url: "https://gesempleo.alefgetafe.org/",
-            tag: "Getafe",
-            entidad: "Agencia Local de Empleo y Formación de Getafe",
-            descripcion:
-              "Acceso directo al listado de ofertas vigentes de la Agencia de Colocación de Getafe (requiere alta previa gratuita en su bolsa para inscribirse en las referencias)."
+            id: "emp-cam-sede",
+            titulo: "Buscador de Bolsas de Empleo — Sede Electrónica CAM",
+            url: "https://sede.comunidad.madrid/bolsa-empleo",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Administración Digital CAM",
+            descripcion: "Consulta directa del estado y tramitación de bolsas de trabajo abiertas en la Comunidad de Madrid."
           },
           {
-            id: "emp-getafe-sede",
-            titulo: "Ayuntamiento de Getafe — Convocatorias de Empleo Público",
-            url: "https://sede.getafe.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_EMPLEO_EMPLEO",
-            tag: "Getafe",
-            entidad: "Sede Electrónica Ayto. Getafe",
-            descripcion:
-              "Tablón oficial de plazas públicas, concursos-oposición y bolsas municipales abiertas en Getafe."
+            id: "emp-cam-publico",
+            titulo: "Portal de Empleo Público — Comunidad de Madrid",
+            url: "https://www.comunidad.madrid/empleo/empleo-publico",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Comunidad de Madrid",
+            descripcion: "Acceso a convocatorias de Administración, Educación, Sanidad (SERMAS), Justicia y empresas públicas."
           },
           {
-            id: "emp-leganes-ofertas",
-            titulo: "Agencia de Colocación de Leganés — Listado de Ofertas de Empleo",
-            url: "https://www.gestionandote.com/es/agencia/leganes/ofertas",
-            tag: "Leganés",
-            entidad: "Ayuntamiento de Leganés (Centro Las Dehesillas)",
-            descripcion:
-              "Portal operativo donde se publican las ofertas de intermediación laboral gestionadas por la bolsa municipal de empleo de Leganés."
+            id: "emp-ayto-madrid",
+            titulo: "Salta Empleo — Ofertas de la Agencia para el Empleo",
+            url: "https://saltaempleo.madrid.es/empleo-formacion/ofertas/",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Ayuntamiento de Madrid",
+            descripcion: "Vacantes activas e intermediación laboral municipal gestionadas por la Agencia para el Empleo de Madrid."
           },
           {
-            id: "emp-leganes-bolsas",
-            titulo: "Ayuntamiento de Leganés — Bolsas de Trabajo Municipales Vigentes",
-            url: "https://www.leganes.org/bolsas-vigentes",
-            tag: "Leganés",
-            entidad: "Recursos Humanos Ayto. Leganés",
-            descripcion:
-              "Listado oficial de bolsas de trabajo públicas vigentes y estado de orden de llamamiento en el municipio de Leganés."
+            id: "emp-sne-madrid",
+            titulo: "Ofertas Difundidas en Madrid — Sistema Nacional de Empleo",
+            url: "https://www.sistemanacionalempleo.es/OfertaDifusionWEB/busquedaOfertas.do?modo=continuar&provincia=28&botonNavegacion=Enviar",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "SEPE / Servicios Públicos",
+            descripcion: "Listado oficial de ofertas públicas difundidas en la provincia de Madrid por los servicios de empleo."
           }
         ]
       },
       {
-        id: "empleo-nacionales",
-        titulo: "Zonas Nacionales",
+        id: "empleo-local-sur",
+        ambito: "Zonas Locales",
+        zona: "Zona Sur",
         items: [
-          // Añade aquí bolsas de empleo, portales estatales, centros o empresas de ámbito nacional
+          {
+            id: "emp-mostoles",
+            titulo: "Móstoles Emplea — Listado Directo de Ofertas",
+            url: "https://mostolesemplea.es/",
+            tag: "Zona Sur",
+            entidad: "Móstoles Desarrollo",
+            descripcion: "Ofertas activas de la Agencia de Colocación de Móstoles con referencia del puesto y requisitos."
+          },
+          {
+            id: "emp-alcorcon",
+            titulo: "Alcorcón Emplea — Ofertas Activas (IMEPE)",
+            url: "https://alcorconemplea.es/",
+            tag: "Zona Sur",
+            entidad: "IMEPE Alcorcón",
+            descripcion: "Vacantes vigentes en Alcorcón y entorno con código de referencia, tipo de contrato y jornada."
+          },
+          {
+            id: "emp-getafe-alef",
+            titulo: "ALEF Getafe — Portal de Ofertas de Empleo",
+            url: "https://gesempleo.alefgetafe.org/",
+            tag: "Zona Sur",
+            entidad: "Agencia Local de Empleo Getafe",
+            descripcion: "Ofertas vigentes de la Agencia de Colocación de Getafe para candidatos inscritos en su bolsa."
+          },
+          {
+            id: "emp-getafe-sede",
+            titulo: "Ayuntamiento de Getafe — Empleo Público y Bolsas",
+            url: "https://sede.getafe.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_EMPLEO_EMPLEO",
+            tag: "Zona Sur",
+            entidad: "Ayuntamiento de Getafe",
+            descripcion: "Tablón oficial de plazas públicas, procesos selectivos y bolsas municipales de Getafe."
+          },
+          {
+            id: "emp-leganes-ofertas",
+            titulo: "Agencia de Colocación de Leganés — Ofertas",
+            url: "https://www.gestionandote.com/es/agencia/leganes/ofertas",
+            tag: "Zona Sur",
+            entidad: "Ayuntamiento de Leganés",
+            descripcion: "Ofertas de intermediación laboral gestionadas por el servicio municipal de empleo de Leganés."
+          },
+          {
+            id: "emp-leganes-bolsas",
+            titulo: "Ayuntamiento de Leganés — Bolsas Vigentes",
+            url: "https://www.leganes.org/bolsas-vigentes",
+            tag: "Zona Sur",
+            entidad: "Ayuntamiento de Leganés",
+            descripcion: "Listado oficial de bolsas de trabajo municipales vigentes y estado de llamamientos."
+          }
+        ]
+      },
+      {
+        id: "empleo-local-este",
+        ambito: "Zonas Locales",
+        zona: "Zona Este / Henares",
+        items: [
+          {
+            id: "emp-alcala-portal",
+            titulo: "Alcalá Desarrollo — Portal de Ofertas de Empleo",
+            url: "https://ofertasdeempleo.ayto-alcaladehenares.es/",
+            tag: "Zona Este / Henares",
+            entidad: "Ayuntamiento de Alcalá de Henares",
+            descripcion: "Buscador municipal de vacantes en Alcalá de Henares y el Corredor del Henares."
+          },
+          {
+            id: "emp-alcala-info",
+            titulo: "Alcalá Desarrollo — Listado y Requisitos de Inscripción",
+            url: "https://alcaladesarrollo.ayto-alcaladehenares.es/empleo/ofertas-de-empleo/",
+            tag: "Zona Este / Henares",
+            entidad: "Alcalá Desarrollo",
+            descripcion: "Tabla actualizada de referencias de empleo y acceso al registro de demandantes."
+          },
+          {
+            id: "emp-coslada",
+            titulo: "Bolsa de Empleo — Ayuntamiento de Coslada",
+            url: "https://bolsaempleo.ayto-coslada.es/",
+            tag: "Zona Este / Henares",
+            entidad: "Ayuntamiento de Coslada",
+            descripcion: "Ofertas activas de empleo en Coslada y entorno logístico e industrial del Henares."
+          },
+          {
+            id: "emp-catfa-agencia",
+            titulo: "Agencia de Colocación CATFA — Corredor del Henares",
+            url: "https://catfaformacion.com/agencia-colocacion",
+            tag: "Zona Este / Henares",
+            entidad: "CATFA Formación y Empleo",
+            descripcion: "Intermediación laboral gratuita con centros en Torrejón, Alcalá, Coslada y Mejorada."
+          }
+        ]
+      },
+      {
+        id: "empleo-local-norte",
+        ambito: "Zonas Locales",
+        zona: "Zona Norte",
+        items: [
+          {
+            id: "emp-alcobendas",
+            titulo: "Bolsa de Empleo Municipal — Ayuntamiento de Alcobendas",
+            url: "https://www.alcobendas.org/es/temas/empresas-comercio-empleo/empleo",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de Alcobendas",
+            descripcion: "Acceso a la Agencia de Colocación municipal, Club de Empleo y ofertas públicas de Alcobendas."
+          },
+          {
+            id: "emp-ssreyes",
+            titulo: "Ofertas y Bolsa de Empleo — San Sebastián de los Reyes",
+            url: "https://www.ssreyes.org/ofertas-de-empleo",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de S.S. de los Reyes",
+            descripcion: "Bolsa de empleo municipal permanente y convocatorias abiertas en San Sebastián de los Reyes."
+          },
+          {
+            id: "emp-trescantos",
+            titulo: "Agencia de Colocación — Ayuntamiento de Tres Cantos",
+            url: "https://www.gestionandote.com/es/agencia/trescantos",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de Tres Cantos",
+            descripcion: "Portal municipal de intermediación laboral para candidatos y empresas de Tres Cantos."
+          },
+          {
+            id: "emp-colmenar",
+            titulo: "Empleo Público y Bolsas — Ayuntamiento de Colmenar Viejo",
+            url: "https://colmenarviejo.com/ayuntamiento/administracion/empleo-publico-y-oposiciones",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de Colmenar Viejo",
+            descripcion: "Convocatorias de empleo público, listas de espera y bolsas de trabajo de Colmenar Viejo."
+          }
+        ]
+      },
+      {
+        id: "empleo-local-oeste",
+        ambito: "Zonas Locales",
+        zona: "Zona Oeste",
+        items: [
+          {
+            id: "emp-pozuelo",
+            titulo: "Agencia de Colocación — Ayuntamiento de Pozuelo de Alarcón",
+            url: "https://www.pozuelodealarcon.org/empleo-y-empresas/empleo/agencia-autorizada-de-colocacion/personas/consultar-ofertas-de-la-agencia-de-colocacion",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Pozuelo de Alarcón",
+            descripcion: "Consulta de ofertas de empleo gestionadas por la Agencia Autorizada de Colocación de Pozuelo."
+          },
+          {
+            id: "emp-lasrozas",
+            titulo: "Agencia de Colocación y Empleo — Ayuntamiento de Las Rozas",
+            url: "https://www.lasrozas.es/hacienda-economia-y-empleo/Empleo",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Las Rozas",
+            descripcion: "Acceso a la agencia de colocación municipal, talleres de empleo y convocatorias de Las Rozas."
+          },
+          {
+            id: "emp-boadilla",
+            titulo: "Portal de Empleo SILBO — Ayuntamiento de Boadilla del Monte",
+            url: "https://silbo.aytoboadilla.org/",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Boadilla del Monte",
+            descripcion: "Plataforma oficial de intermediación laboral entre empresas y demandantes en Boadilla del Monte."
+          },
+          {
+            id: "emp-majadahonda",
+            titulo: "Empleo Público y Bolsas — Ayuntamiento de Majadahonda",
+            url: "https://sede.majadahonda.org/portal/tablonVirtual.do?subseccion=01AYTOMAJ-EP&opc_id=175&pes_cod=-2&ent_id=2&idioma=11",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Majadahonda",
+            descripcion: "Tablón oficial de bolsas de trabajo temporales y procesos selectivos de Majadahonda."
+          }
+        ]
+      },
+      {
+        id: "empleo-nacional",
+        ambito: "Zonas Nacionales",
+        zona: "Nacional",
+        items: [
+          {
+            id: "emp-empleate",
+            titulo: "Portal Único de Empleo Empléate (SEPE / Ministerio)",
+            url: "https://coeestatal.sepe.es/coe-estatal/servicios/servicio-red/empleate.html",
+            tag: "Nacional",
+            entidad: "Servicio Público de Empleo Estatal",
+            descripcion: "Acceso oficial al portal estatal que agrupa ofertas de los servicios públicos y portales colaboradores."
+          },
+          {
+            id: "emp-agencias-sne",
+            titulo: "Directorio Oficial de Agencias de Colocación (Madrid / España)",
+            url: "https://www.sistemanacionalempleo.es/AgenciasColocacion_WEB/consultarAgenciasColocacion.do?idComunidadAmbito=13&modo=mostrarAgencias&origen=listado",
+            tag: "Nacional",
+            entidad: "Sistema Nacional de Empleo",
+            descripcion: "Listado oficial de agencias de colocación autorizadas con actividad de intermediación laboral."
+          }
         ]
       }
     ]
@@ -77,142 +260,278 @@ export const SECCIONES_PRINCIPALES = {
   cursos: {
     id: "cursos",
     titulo: "Cursos y Formaciones",
-    zonas: [
+    bloques: [
       {
-        id: "cursos-locales",
-        titulo: "Zonas Locales",
+        id: "cursos-local-centro",
+        ambito: "Zonas Locales",
+        zona: "Comunidad / Madrid Centro",
         items: [
           {
-            id: "cam-oferta",
-            titulo: "Buscador Oficial de Cursos FPE — Comunidad de Madrid (Vía Laboris)",
-            url: "https://www.comunidad.madrid/empleo/oferta-formacion-profesional-empleo",
-            tag: "Presencial / Teleformación",
-            entidad: "Consejería de Economía, Hacienda y Empleo",
-            descripcion:
-              "Acceso directo a la herramienta Vía Laboris con toda la oferta gratuita de Certificados Profesionales y especialidades para desempleados y ocupados. Permite filtrar por municipio (Móstoles, Alcorcón, Getafe, Leganés), modalidad (presencial, teleformación o mixta) y familia profesional."
-          },
-          {
-            id: "cam-ove",
-            titulo: "Catálogo de Ofertas Formativas — Oficina Virtual de Empleo",
-            url: "https://www.comunidad.madrid/empleo/tu-oficina-virtual-empleo",
-            tag: "Presencial / Teleformación",
-            entidad: "Oficina Virtual de Empleo CAM",
-            descripcion:
-              "Portal operativo para consultar acciones formativas abiertas y tramitar la preinscripción telemática directa mediante Cl@ve, Certificado Digital o IDentifica."
-          },
-          {
-            id: "cam-prl",
-            titulo: "Catálogo de Formación 2026 en Prevención de Riesgos Laborales (IRSST)",
-            url: "https://www.comunidad.madrid/prevencion-riesgos-laborales/catalogo-formacion-2026",
-            tag: "Presencial / Teleformación",
-            entidad: "Instituto Regional de Seguridad y Salud en el Trabajo",
-            descripcion:
-              "Programación oficial gratuita de cursos técnicos y transversales de PRL en modalidad presencial y aula virtual con inscripción directa por fechas."
-          },
-          {
-            id: "cam-emprendedores",
-            titulo: "Programa de Formación a Personas Emprendedoras 2026-2027",
-            url: "https://www.comunidad.madrid/empleo/programa-formacion-personas-emprendedoras-2026-2027",
-            tag: "Presencial / Teleformación",
+            id: "cur-vialaboris",
+            titulo: "Buscador Oficial de Cursos FPE — Vía Laboris (CAM)",
+            url: "https://vialaboris.comunidad.madrid/Formacion/",
+            tag: "Comunidad / Madrid Centro",
             entidad: "Comunidad de Madrid",
-            descripcion:
-              "Cursos gratuitos en Aula Virtual y presencial sobre gestión empresarial, planes de negocio y competencias digitales con tutorías individualizadas."
+            descripcion: "Buscador oficial de Certificados Profesionales y especialidades gratuitas filtrable por municipio y modalidad."
           },
           {
-            id: "alef-campus",
-            titulo: "Campus Virtual de Formación Gratuita — ALEF Getafe",
-            url: "https://alefgetafe.accionesformativas.es/categorias/",
-            tag: "Getafe",
-            entidad: "Agencia Local de Empleo y Formación (Ayto. Getafe)",
-            descripcion:
-              "Catálogo directo por categorías de cursos online gratuitos (idiomas, ofimática, programación, administración) para mayores de 16 años empadronados en Getafe."
+            id: "cur-cmice",
+            titulo: "Red de Centros Madrileños de Innovación y Capacitación (CMICE)",
+            url: "https://www.comunidad.madrid/empleo/red-centros-madrilenos-innovacion-capacitacion-empleo",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Comunidad de Madrid (Centros Públicos)",
+            descripcion: "Red de centros públicos de referencia en TIC, Aeronáutica, Finanzas, Edificación y Climatización."
           },
           {
-            id: "acad-colon",
-            titulo: "Academia Colón Móstoles — Catálogo de Cursos Gratuitos Subvencionados",
-            url: "https://academiacolonmostoles.es/formacion-gratuita-mostoles/",
-            tag: "Móstoles",
-            entidad: "Academia Colón (C/ Libertad 37 y Av. Alcalde de Móstoles)",
-            descripcion:
-              "Listado filtrado de Certificados Profesionales y especialidades SEPE/CAM en Móstoles (Presencial, Aula Virtual y Teleformación) para desempleados, ocupados y autónomos."
+            id: "cur-campusfp-cam",
+            titulo: "Campus FP — Directorio Oficial de Formación Profesional",
+            url: "https://www.comunidad.madrid/educacion/campus-fp",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Consejería de Educación CAM",
+            descripcion: "Mapa oficial de centros públicos y concertados de Grado Básico, Medio, Superior y especialización."
           },
           {
-            id: "acad-zarzaquemada",
-            titulo: "Formación Zarzaquemada — Cursos Subvencionados Presenciales y Online",
-            url: "https://formacionzarzaquemada.com/",
-            tag: "Leganés",
-            entidad: "Formación Zarzaquemada (Leganés)",
-            descripcion:
-              "Oferta formativa gratuita en administración, comercio, logística y competencias digitales con centros presenciales en Leganés y convocatoria nacional online."
+            id: "cur-cifp-madrid",
+            titulo: "Centros Integrados de FP en Madrid — TodoFP",
+            url: "https://www.todofp.es/sobre-fp/informacion-general/centros-integrados/nuevos-centros/ambito-territorial/madrid.html",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Ministerio de Educación / CAM",
+            descripcion: "Relación oficial de Centros Integrados de Formación Profesional públicos en la Comunidad de Madrid."
           },
           {
-            id: "acad-adams",
-            titulo: "ADAMS Formación — Buscador de Cursos Gratuitos en Madrid",
+            id: "cur-salta-madrid",
+            titulo: "Programas de Formación — Agencia para el Empleo de Madrid",
+            url: "https://saltaempleo.madrid.es/empleo-formacion/programas-formacion/",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Ayuntamiento de Madrid",
+            descripcion: "Cursos gratuitos e itinerarios formativos municipales en oficios, digitalización, hostelería y cuidados."
+          },
+          {
+            id: "cur-adams",
+            titulo: "ADAMS Formación — Cursos Subvencionados en Madrid",
             url: "https://www.adams.es/cursos/cursos-gratuitos/madrid/",
-            tag: "Presencial / Teleformación",
-            entidad: "ADAMS Formación Madrid",
-            descripcion:
-              "Listado directo de cursos 100% subvencionados por la Comunidad de Madrid y el SEPE en Big Data, IA, Excel avanzado, contabilidad y certificados de administración."
+            tag: "Comunidad / Madrid Centro",
+            entidad: "ADAMS Formación (Centro Privado Acreditado)",
+            descripcion: "Cursos 100% gratuitos subvencionados por CAM y SEPE en administración, informática e idiomas."
           },
           {
-            id: "acad-femxa",
-            titulo: "Cursos Femxa — Oferta Subvencionada SEPE en Comunidad de Madrid",
-            url: "https://www.cursosfemxa.es/cursos-sepe-madrid",
-            tag: "Presencial / Teleformación",
-            entidad: "Grupo Femxa",
-            descripcion:
-              "Catálogo activo de formación gratuita online y presencial en Madrid por sectores (Informática, Gestión Administrativa, Comercio, Logística y Docencia FPE)."
+            id: "cur-femxa",
+            titulo: "Cursos Femxa — Oferta Gratuita en Comunidad de Madrid",
+            url: "https://www.cursosfemxa.es/cursos-gratuitos-trabajadores-desempleados/madrid",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Grupo Femxa (Centro Privado Acreditado)",
+            descripcion: "Catálogo activo de formación subvencionada online y presencial para trabajadores y desempleados."
+          },
+          {
+            id: "cur-tomillo",
+            titulo: "Fundación Tomillo — Formación Profesional Especializada",
+            url: "https://tomillo.org/formacion/",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Fundación Tomillo (Madrid)",
+            descripcion: "Programas gratuitos de formación técnica y certificados profesionales con orientación e intermediación."
+          },
+          {
+            id: "cur-adf",
+            titulo: "ADF Formación — Cursos Gratuitos para el Empleo",
+            url: "https://adf-formacion.es/",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "ADF Formación (Centro Privado Acreditado)",
+            descripcion: "Certificados de profesionalidad y especialidades en aula virtual y presencial en Madrid."
+          },
+          {
+            id: "cur-torralba",
+            titulo: "Torralba Formación — Cursos Subvencionados en Madrid",
+            url: "https://www.torralbaformacion.com/cursos-gratuitos-en-madrid/",
+            tag: "Comunidad / Madrid Centro",
+            entidad: "Torralba Formación (Centro Privado Acreditado)",
+            descripcion: "Oferta gratuita en modalidad presencial, aula virtual y teleformación para ocupados y desempleados."
           }
         ]
       },
       {
-        id: "cursos-nacionales",
-        titulo: "Zonas Nacionales",
+        id: "cursos-local-sur",
+        ambito: "Zonas Locales",
+        zona: "Zona Sur",
         items: [
           {
-            id: "fundae-buscador",
-            titulo: "Buscador de Cursos Subvencionados — Experiencia FUNDAE",
+            id: "cur-colon-mostoles",
+            titulo: "Academia Colón Móstoles — Cursos Gratuitos Subvencionados",
+            url: "https://academiacolonmostoles.es/formacion-gratuita-mostoles/",
+            tag: "Zona Sur",
+            entidad: "Academia Colón (Móstoles)",
+            descripcion: "Certificados profesionales y especialidades SEPE/CAM en Móstoles (presencial, aula virtual y online)."
+          },
+          {
+            id: "cur-cgm-sur",
+            titulo: "Cursos Gratuitos Madrid — Sedes Alcorcón y Móstoles",
+            url: "https://cursosgratuitosmadrid.com/cursos-desempleados/",
+            tag: "Zona Sur",
+            entidad: "Cursos Gratuitos Madrid (Alcorcón / Móstoles)",
+            descripcion: "Certificados de profesionalidad y cursos presenciales subvencionados con aulas en Alcorcón y Móstoles."
+          },
+          {
+            id: "cur-accion-alcorcon",
+            titulo: "Acción Laboral Alcorcón — Formación Subvencionada",
+            url: "https://formacion.accionlaboral.com/cursos-gratuitos-madrid/",
+            tag: "Zona Sur",
+            entidad: "Acción Laboral (Alcorcón)",
+            descripcion: "Cursos gratuitos para desempleados y ocupados en programación, IA, ofimática y atención sociosanitaria."
+          },
+          {
+            id: "cur-alef-getafe",
+            titulo: "Campus Virtual de Formación — ALEF Getafe",
+            url: "https://alefgetafe.accionesformativas.es/categorias/",
+            tag: "Zona Sur",
+            entidad: "Ayuntamiento de Getafe",
+            descripcion: "Catálogo municipal de cursos online gratuitos por categorías para empadronados en Getafe."
+          },
+          {
+            id: "cur-zarzaquemada",
+            titulo: "Formación Zarzaquemada — Cursos Subvencionados",
+            url: "https://formacionzarzaquemada.com/",
+            tag: "Zona Sur",
+            entidad: "Formación Zarzaquemada (Leganés)",
+            descripcion: "Formación gratuita presencial en Leganés y teleformación en administración, comercio y logística."
+          }
+        ]
+      },
+      {
+        id: "cursos-local-este",
+        ambito: "Zonas Locales",
+        zona: "Zona Este / Henares",
+        items: [
+          {
+            id: "cur-catfa-henares",
+            titulo: "CATFA Formación — Cursos Subvencionados Corredor del Henares",
+            url: "https://catfaformacion.com/formacion-subvencionada",
+            tag: "Zona Este / Henares",
+            entidad: "CATFA (Torrejón, Alcalá, Coslada, Mejorada)",
+            descripcion: "Certificados profesionales y especialidades gratuitas en industria, electricidad, sanidad y administración."
+          },
+          {
+            id: "cur-coslada-desarrollo",
+            titulo: "Formación para el Empleo — Coslada Desarrollo",
+            url: "https://www.cosladadesarrollo.es/es/seccion/ver/formacion-para-el-empleo",
+            tag: "Zona Este / Henares",
+            entidad: "Ayuntamiento de Coslada",
+            descripcion: "Programas municipales gratuitos de activación profesional y orientación laboral en Coslada."
+          }
+        ]
+      },
+      {
+        id: "cursos-local-norte",
+        ambito: "Zonas Locales",
+        zona: "Zona Norte",
+        items: [
+          {
+            id: "cur-cf-alcobendas",
+            titulo: "Centro de Formación e Inserción Laboral — Alcobendas",
+            url: "https://www.cfalcobendas.org/oferta-formativa/",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de Alcobendas",
+            descripcion: "Cursos gratuitos cofinanciados por la Comunidad de Madrid en automoción, imagen, medioambiente y TIC."
+          },
+          {
+            id: "cur-cafd-alcobendas",
+            titulo: "Centro Asociado de Formación Digital — Alcobendas",
+            url: "https://cafdalcobendas.centrosdeformacion.empleo.madrid.org/inscripcion",
+            tag: "Zona Norte",
+            entidad: "Comunidad de Madrid / EducaMadrid",
+            descripcion: "Inscripción directa a cursos gratuitos especializados en competencias digitales en Alcobendas."
+          },
+          {
+            id: "cur-ssreyes",
+            titulo: "Formación para el Empleo — San Sebastián de los Reyes",
+            url: "https://www.ssreyes.org/formaci%C3%B3n-para-el-empleo",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de S.S. de los Reyes",
+            descripcion: "Programas municipales de formación ocupacional y talleres de empleo en San Sebastián de los Reyes."
+          },
+          {
+            id: "cur-trescantos",
+            titulo: "Cursos Municipales — Ayuntamiento de Tres Cantos",
+            url: "https://www.gestionandote.com/es/agencia/trescantos/formacion",
+            tag: "Zona Norte",
+            entidad: "Ayuntamiento de Tres Cantos",
+            descripcion: "Oferta local de formación para la mejora de la empleabilidad e idiomas en Tres Cantos."
+          }
+        ]
+      },
+      {
+        id: "cursos-local-oeste",
+        ambito: "Zonas Locales",
+        zona: "Zona Oeste",
+        items: [
+          {
+            id: "cur-pozuelo",
+            titulo: "Formación para el Empleo — Ayuntamiento de Pozuelo",
+            url: "https://www.pozuelodealarcon.org/empleo-y-empresas/empleo/formacion-para-el-empleo",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Pozuelo de Alarcón",
+            descripcion: "Oferta formativa municipal, talleres de orientación y programas digitales en Pozuelo de Alarcón."
+          },
+          {
+            id: "cur-lasrozas",
+            titulo: "Formación para el Empleo — Las Rozas Next",
+            url: "https://lasrozasnext.org/formacion-para-el-empleo-y-emprendimiento/",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Las Rozas",
+            descripcion: "Talleres prácticos, capacitación tecnológica y formación para el empleo en Las Rozas."
+          },
+          {
+            id: "cur-boadilla",
+            titulo: "Escuela Virtual y Formación — Boadilla del Monte",
+            url: "https://www.ayuntamientoboadilladelmonte.org/tu-ayuntamiento/servicios-y-areas-municipales/formacion",
+            tag: "Zona Oeste",
+            entidad: "Ayuntamiento de Boadilla del Monte",
+            descripcion: "Cursos municipales y escuela virtual gratuita para vecinos de Boadilla del Monte."
+          },
+          {
+            id: "cur-aspasia-pozuelo",
+            titulo: "Grupo Aspasia — Centro de Pozuelo de Alarcón",
+            url: "https://grupoaspasia.com/centro/pozuelo-de-alarcon/",
+            tag: "Zona Oeste",
+            entidad: "Grupo Aspasia (Pozuelo)",
+            descripcion: "Cursos 100% subvencionados para desempleados y trabajadores en la sede de Pozuelo de Alarcón."
+          }
+        ]
+      },
+      {
+        id: "cursos-nacional",
+        ambito: "Zonas Nacionales",
+        zona: "Nacional",
+        items: [
+          {
+            id: "cur-fundae-buscador",
+            titulo: "Buscador de Cursos Subvencionados — Experiencia Fundae",
             url: "https://experienciafundae.es/busca-un-curso",
-            tag: "Online / Estatal",
+            tag: "Nacional",
             entidad: "FUNDAE / SEPE",
-            descripcion:
-              "Buscador estatal centralizado con más de 2.100 cursos 100% gratuitos financiados con fondos públicos (incluye convocatorias estatales, eFundae, Digitalízate y becas Google/IBM)."
+            descripcion: "Buscador estatal centralizado con miles de cursos gratuitos, Digitalízate y becas tecnológicas."
           },
           {
-            id: "sepe-centros",
-            titulo: "Buscador Oficial de Centros y Especialidades Formativas del SEPE",
+            id: "cur-sepe-centros",
+            titulo: "Buscador Oficial de Centros y Especialidades — SEPE",
             url: "https://coeestatal.sepe.es/coe-estatal/servicios/servicio-red/buscador-centros-entidades-formacion.html",
-            tag: "Online / Estatal",
-            entidad: "Servicio Público de Empleo Estatal (SEPE)",
-            descripcion:
-              "Localizador oficial para encontrar entidades acreditadas y acciones formativas por código de especialidad, ocupación o provincia en todo el territorio nacional."
+            tag: "Nacional",
+            entidad: "Servicio Público de Empleo Estatal",
+            descripcion: "Localizador oficial de entidades acreditadas y especialidades formativas en toda España."
           },
           {
-            id: "fundae-microcreditos",
-            titulo: "Convocatoria Abierta de Microcréditos y Formación Digital — FUNDAE",
-            url: "https://www.fundae.es/convocatorias/plazo-de-solicitud-abierto/microcreditos",
-            tag: "Online / Estatal",
-            entidad: "FUNDAE",
-            descripcion:
-              "Listado de entidades y programas subvencionados con plazo abierto en competencias digitales, SAP, nube e inteligencia artificial."
-          },
-          {
-            id: "sepe-igualdad",
-            titulo: "Escuela Virtual de Igualdad — Catálogo de Cursos Gratuitos",
+            id: "cur-sepe-igualdad",
+            titulo: "Escuela Virtual de Igualdad — Catálogo Estatal",
             url: "https://coeestatal.sepe.es/coe-estatal/servicios/servicio-red/Escuela-Virtual-de-Igualdad-.html",
-            tag: "Online / Estatal",
-            entidad: "Instituto de las Mujeres / Red COE SEPE",
-            descripcion:
-              "Acceso directo a formación online certificada en igualdad de oportunidades aplicada al ámbito laboral y recursos humanos."
+            tag: "Nacional",
+            entidad: "Instituto de las Mujeres / SEPE",
+            descripcion: "Formación online certificada y gratuita en igualdad aplicada al ámbito laboral y RR.HH."
           },
           {
-            id: "acad-aspasia",
-            titulo: "Grupo Aspasia — Catálogo de Cursos Gratuitos Online y Presenciales",
-            url: "https://grupoaspasia.com/nuestros-cursos/",
-            tag: "Online / Estatal",
-            entidad: "Grupo Aspasia",
-            descripcion:
-              "Buscador con matrícula abierta todo el año para cursos subvencionados en modalidad Aula Virtual, teleformación y presencial por comunidades."
+            id: "cur-euroformac",
+            titulo: "Grupo Euroformac — Cursos Gratuitos Estatales",
+            url: "https://cursosgratuitos.grupoeuroformac.com/",
+            tag: "Nacional",
+            entidad: "Grupo Euroformac",
+            descripcion: "Catálogo nacional de formación subvencionada online y presencial para trabajadores y desempleados."
           }
         ]
       }

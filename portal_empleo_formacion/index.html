@@ -4,31 +4,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel de Empleo y Formación | Zona Sur Madrid y Nacional</title>
+  <title>Panel de Empleo y Formación | Comunidad de Madrid y Nacional</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-info">
       <h1>Panel de Empleo y Formación</h1>
-      <p>Accesos directos a bolsas de empleo y cursos de formación (Zonas Locales y Nacionales)</p>
+      <p>Bolsas de empleo y cursos oficiales ordenados por zonas de Madrid y ámbito nacional</p>
     </div>
 
     <div class="controls">
       <input
         type="search"
         id="searchInput"
-        placeholder="Filtrar por municipio, organismo, modalidad o palabra clave..."
+        placeholder="Filtrar por municipio, organismo, academia o palabra clave..."
         aria-label="Filtrar recursos"
       />
-      <select id="filterBadge" aria-label="Filtrar por tipo">
-        <option value="ALL">Todas las modalidades / zonas</option>
-        <option value="Presencial / Teleformación">Presencial / Teleformación</option>
-        <option value="Online / Estatal">Online / Estatal</option>
-        <option value="Móstoles">Móstoles</option>
-        <option value="Alcorcón">Alcorcón</option>
-        <option value="Getafe">Getafe</option>
-        <option value="Leganés">Leganés</option>
+      <select id="filterZone" aria-label="Filtrar por zona">
+        <option value="ALL">Todas las zonas</option>
+        <option value="Comunidad / Madrid Centro">Comunidad / Madrid Centro</option>
+        <option value="Zona Sur">Zona Sur</option>
+        <option value="Zona Este / Henares">Zona Este / Henares</option>
+        <option value="Zona Norte">Zona Norte</option>
+        <option value="Zona Oeste">Zona Oeste</option>
+        <option value="Nacional">Nacional</option>
       </select>
       <button id="toggleFavoritesBtn" class="btn-fav" type="button">
         ★ Solo Favoritos (<span id="favCount">0</span>)
@@ -46,7 +46,8 @@
       aria-controls="dashboardGrid"
       data-section="empleo"
     >
-      Bolsas de Empleo
+      <span>Bolsas de Empleo</span>
+      <span class="tab-total" id="totalEmpleo">0</span>
     </button>
     <button
       id="tab-cursos"
@@ -57,12 +58,13 @@
       aria-controls="dashboardGrid"
       data-section="cursos"
     >
-      Cursos y Formaciones
+      <span>Cursos y Formaciones</span>
+      <span class="tab-total" id="totalCursos">0</span>
     </button>
   </nav>
 
   <main class="dashboard-grid" id="dashboardGrid">
-    <!-- Renderizado dinámico desde js/app.js: primero Zonas Locales y luego Zonas Nacionales -->
+    <!-- Renderizado dinámico desde js/app.js -->
   </main>
 
   <footer class="footer">

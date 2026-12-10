@@ -6,17 +6,21 @@ const STORAGE_KEY = "portal_empleo_formacion_favs_v1";
 const state = {
   activeSection: "empleo",
   search: "",
-  badge: "ALL",
+  zone: "ALL",
   onlyFavorites: false,
-  favorites: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"))
+  favorites: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+  collapsedScopes: new Set(),
+  collapsedZones: new Set()
 };
 
 const elements = {
   grid: document.getElementById("dashboardGrid"),
   searchInput: document.getElementById("searchInput"),
-  filterBadge: document.getElementById("filterBadge"),
+  filterZone: document.getElementById("filterZone"),
   toggleFavoritesBtn: document.getElementById("toggleFavoritesBtn"),
   favCount: document.getElementById("favCount"),
+  totalEmpleo: document.getElementById("totalEmpleo"),
+  totalCursos: document.getElementById("totalCursos"),
   tabButtons: document.querySelectorAll(".main-tab-btn")
 };
 
@@ -47,7 +51,7 @@ function matchesFilters(item) {
     return false;
   }
 
-  if (state.badge !== "ALL" && item.tag !== state.badge) {
+  if (state.zone !== "ALL" && item.tag !== state.zone) {
     return false;
   }
 
@@ -62,6 +66,23 @@ function matchesFilters(item) {
   }
 
   return true;
+}
+
+function countSectionItems(sectionKey) {
+  const seccion = SECCIONES_PRINCIPALES[sectionKey];
+  if (!seccion) return 0;
+
+  return seccion.bloques.reduce((acc, bloque) => {
+    return acc + bloque.items.filter(matchesFilters).length;
+  }, 0);
+}
+
+function updateSectionTotals() {
+  const countEmpleo = countSectionItems("empleo");
+  const countCursos = countSectionItems("cursos");
+
+  elements.totalEmpleo.textContent = `${countEmpleo} ${countEmpleo === 1 ? "enlace" : "enlaces"}`;
+  elements.totalCursos.textContent = `${countCursos} ${countCursos === 1 ? "enlace" : "enlaces"}`;
 }
 
 function createCardElement(item) {
@@ -86,9 +107,9 @@ function createCardElement(item) {
     </div>
     <p class="card-desc">${item.descripcion}</p>
     <div class="card-meta">
-      <span class="tag">${item.tag} · ${item.entidad}</span>
+      <span class="tag">${item.zona || item.tag} · ${item.entidad}</span>
       <a class="direct-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
-        Ir al listado directo ↗
+        Abrir enlace ↗
       </a>
     </div>
   `;
@@ -104,42 +125,110 @@ function syncTabs() {
   });
 }
 
-function render() {
-  syncTabs();
-  elements.grid.innerHTML = "";
+function renderScopeGroup(sectionId, tituloAmbito, bloques, isNacional = false) {
+  const scopeKey = `${sectionId}:${tituloAmbito}`;
+  const isScopeCollapsed = state.collapsedScopes.has(scopeKey);
 
-  const seccionActual = SECCIONES_PRINCIPALES[state.activeSection];
-  if (!seccionActual) return;
+  const groupWrapper = document.createElement("section");
+  groupWrapper.className = `scope-group ${isNacional ? "scope-nacional" : "scope-local"} ${
+    isScopeCollapsed ? "is-collapsed" : ""
+  }`;
 
-  seccionActual.zonas.forEach((zona) => {
-    const filteredItems = zona.items.filter(matchesFilters);
+  const totalAmbito = bloques.reduce(
+    (sum, bloque) => sum + bloque.items.filter(matchesFilters).length,
+    0
+  );
 
-    const sectionEl = document.createElement("section");
-    sectionEl.className = "quadrant";
-    sectionEl.dataset.category = zona.id;
+  const scopeHeader = document.createElement("div");
+  scopeHeader.className = "scope-header";
+  scopeHeader.innerHTML = `
+    <button
+      type="button"
+      class="collapse-trigger scope-toggle"
+      data-scope-key="${scopeKey}"
+      aria-expanded="${String(!isScopeCollapsed)}"
+    >
+      <span class="chevron" aria-hidden="true">▾</span>
+      <h2>${tituloAmbito}</h2>
+      <span class="counter-pill">${totalAmbito} ${totalAmbito === 1 ? "enlace" : "enlaces"}</span>
+    </button>
+  `;
+  groupWrapper.appendChild(scopeHeader);
+
+  const scopeContent = document.createElement("div");
+  scopeContent.className = "scope-content";
+
+  let renderedZones = 0;
+
+  bloques.forEach((bloque) => {
+    const filteredItems = bloque.items.filter(matchesFilters);
+    if (filteredItems.length === 0) return;
+
+    renderedZones += 1;
+    const zoneKey = `${sectionId}:${bloque.id}`;
+    const isZoneCollapsed = state.collapsedZones.has(zoneKey);
+
+    const zoneBox = document.createElement("div");
+    zoneBox.className = `quadrant ${isZoneCollapsed ? "is-collapsed" : ""}`;
+    zoneBox.dataset.zone = bloque.zona;
 
     const header = document.createElement("div");
     header.className = "quadrant-header";
     header.innerHTML = `
-      <h2>${zona.titulo}</h2>
-      <span class="counter-pill">${filteredItems.length} enlaces</span>
+      <button
+        type="button"
+        class="collapse-trigger zone-toggle"
+        data-zone-key="${zoneKey}"
+        aria-expanded="${String(!isZoneCollapsed)}"
+      >
+        <span class="chevron" aria-hidden="true">▾</span>
+        <h3>${bloque.zona}</h3>
+        <span class="counter-pill">${filteredItems.length} ${
+          filteredItems.length === 1 ? "enlace" : "enlaces"
+        }</span>
+      </button>
     `;
 
     const body = document.createElement("div");
     body.className = "quadrant-body";
 
-    if (filteredItems.length === 0) {
-      body.innerHTML = `<p class="empty-state">No hay resultados con los filtros actuales.</p>`;
-    } else {
-      filteredItems.forEach((item) => {
-        body.appendChild(createCardElement(item));
-      });
-    }
+    filteredItems.forEach((item) => {
+      body.appendChild(createCardElement(item));
+    });
 
-    sectionEl.appendChild(header);
-    sectionEl.appendChild(body);
-    elements.grid.appendChild(sectionEl);
+    zoneBox.appendChild(header);
+    zoneBox.appendChild(body);
+    scopeContent.appendChild(zoneBox);
   });
+
+  if (renderedZones === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "No hay resultados en este ámbito con los filtros actuales.";
+    scopeContent.appendChild(empty);
+  }
+
+  groupWrapper.appendChild(scopeContent);
+  return groupWrapper;
+}
+
+function render() {
+  syncTabs();
+  updateSectionTotals();
+  elements.grid.innerHTML = "";
+
+  const seccionActual = SECCIONES_PRINCIPALES[state.activeSection];
+  if (!seccionActual) return;
+
+  const bloquesLocales = seccionActual.bloques.filter((b) => b.ambito === "Zonas Locales");
+  const bloquesNacionales = seccionActual.bloques.filter((b) => b.ambito === "Zonas Nacionales");
+
+  elements.grid.appendChild(
+    renderScopeGroup(seccionActual.id, "Zonas Locales", bloquesLocales, false)
+  );
+  elements.grid.appendChild(
+    renderScopeGroup(seccionActual.id, "Zonas Nacionales", bloquesNacionales, true)
+  );
 }
 
 elements.tabButtons.forEach((btn) => {
@@ -154,8 +243,8 @@ elements.searchInput.addEventListener("input", (e) => {
   render();
 });
 
-elements.filterBadge.addEventListener("change", (e) => {
-  state.badge = e.target.value;
+elements.filterZone.addEventListener("change", (e) => {
+  state.zone = e.target.value;
   render();
 });
 
@@ -166,9 +255,34 @@ elements.toggleFavoritesBtn.addEventListener("click", () => {
 });
 
 elements.grid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".star-btn");
-  if (!btn) return;
-  toggleFavorite(btn.dataset.id);
+  const starBtn = e.target.closest(".star-btn");
+  if (starBtn) {
+    toggleFavorite(starBtn.dataset.id);
+    return;
+  }
+
+  const scopeToggle = e.target.closest(".scope-toggle");
+  if (scopeToggle) {
+    const key = scopeToggle.dataset.scopeKey;
+    if (state.collapsedScopes.has(key)) {
+      state.collapsedScopes.delete(key);
+    } else {
+      state.collapsedScopes.add(key);
+    }
+    render();
+    return;
+  }
+
+  const zoneToggle = e.target.closest(".zone-toggle");
+  if (zoneToggle) {
+    const key = zoneToggle.dataset.zoneKey;
+    if (state.collapsedZones.has(key)) {
+      state.collapsedZones.delete(key);
+    } else {
+      state.collapsedZones.add(key);
+    }
+    render();
+  }
 });
 
 saveFavorites();
