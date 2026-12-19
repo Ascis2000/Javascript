@@ -63,9 +63,18 @@
     </button>
   </nav>
 
-  <main class="dashboard-grid" id="dashboardGrid">
-    <!-- Renderizado dinámico desde js/app.js -->
-  </main>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Zonas de la sección activa">
+      <div class="sidebar-card">
+        <button id="sidebarTitleBtn" class="sidebar-header-btn" type="button" title="Mostrar todas las zonas">
+          <span id="sidebarSectionTitle">BOLSAS DE EMPLEO</span>
+        </button>
+        <ul class="zone-list" id="zoneNavList"></ul>
+      </div>
+    </aside>
+
+    <main class="dashboard-grid" id="dashboardGrid"></main>
+  </div>
 
   <footer class="footer">
     <span>Actualizado: Diciembre 2026 · Arquitectura modular Vanilla JS (sin dependencias)</span>

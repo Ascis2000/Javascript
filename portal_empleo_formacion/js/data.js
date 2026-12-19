@@ -43,11 +43,11 @@ export const SECCIONES_PRINCIPALES = {
           },
           {
             id: "emp-ayto-madrid",
-            titulo: "Salta Empleo — Ofertas de la Agencia para el Empleo",
-            url: "https://saltaempleo.madrid.es/empleo-formacion/ofertas/",
+            titulo: "Salta Empleo — Agencia para el Empleo de Madrid",
+            url: "https://saltaempleo.madrid.es/",
             tag: "Comunidad / Madrid Centro",
             entidad: "Ayuntamiento de Madrid",
-            descripcion: "Vacantes activas e intermediación laboral municipal gestionadas por la Agencia para el Empleo de Madrid."
+            descripcion: "Portal de intermediación laboral, ofertas activas y programas formativos de la Agencia para el Empleo."
           },
           {
             id: "emp-sne-madrid",
@@ -394,12 +394,20 @@ export const SECCIONES_PRINCIPALES = {
             descripcion: "Catálogo local de cursos 100% subvencionados en múltiples áreas en la sede de Avda. Pablo Iglesias."
           },
           {
+            id: "cur-cftic-getafe",
+            titulo: "CFTIC Getafe — Centro de Formación en TIC",
+            url: "https://cftic.centrosdeformacion.empleo.madrid.org/",
+            tag: "Zona Sur",
+            entidad: "Comunidad de Madrid",
+            descripcion: "Centro público de referencia en Tecnologías de la Información y las Comunicaciones en Getafe (C/ Arcas del Agua, 2)."
+          },
+          {
             id: "cur-alef-getafe",
-            titulo: "Campus Virtual de Formación — ALEF Getafe",
-            url: "https://alefgetafe.accionesformativas.es/categorias/",
+            titulo: "Formación y Campus Virtual — ALEF Getafe",
+            url: "https://www.alefgetafe.org/formacion/",
             tag: "Zona Sur",
             entidad: "Ayuntamiento de Getafe",
-            descripcion: "Catálogo municipal de cursos online gratuitos por categorías para empadronados en Getafe."
+            descripcion: "Programa municipal de cursos gratuitos y acceso al Campus Virtual ALEF para empleo y recualificación."
           },
           {
             id: "cur-fsi-getafe",
@@ -424,6 +432,14 @@ export const SECCIONES_PRINCIPALES = {
         ambito: "Zonas Locales",
         zona: "Zona Este / Henares",
         items: [
+          {
+            id: "cur-cfd-san-blas",
+            titulo: "Centro de Formación Digital San Blas (CAM)",
+            url: "https://www.comunidad.madrid/centros/centro-formacion-digital-san-blas",
+            tag: "Zona Este / Henares",
+            entidad: "Comunidad de Madrid",
+            descripcion: "Centro público de formación digital en el distrito de San Blas-Canillejas (C/ Arcos de Jalón, 15)."
+          },
           {
             id: "cur-catfa-henares",
             titulo: "CATFA Formación — Cursos Subvencionados Corredor del Henares",
@@ -462,6 +478,14 @@ export const SECCIONES_PRINCIPALES = {
             tag: "Zona Norte",
             entidad: "Comunidad de Madrid / EducaMadrid",
             descripcion: "Inscripción directa a cursos gratuitos especializados en competencias digitales en Alcobendas."
+          },
+          {
+            id: "cur-cas-training-alcobendas",
+            titulo: "CAS Training — Convocatorias de Formación Subvencionada",
+            url: "https://cursoscastraining.es/convocatorias/",
+            tag: "Zona Norte",
+            entidad: "CAS Training (Alcobendas)",
+            descripcion: "Convocatorias de cursos gratuitos subvencionados y certificados profesionales con presencia en Alcobendas y Comunidad de Madrid."
           },
           {
             id: "cur-ssreyes",
